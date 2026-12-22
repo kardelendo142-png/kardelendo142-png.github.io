@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="لعبة تعليمية عربية مجانية للأطفال من 6 إلى 8 سنوات: العد والحروف والجمع والطرح والكلمات.">
+<title>سوق الحروف والأرقام</title>
+<meta name="claude:search" content="لعبة تعليمية عربية للأطفال من 6 إلى 8 سنوات على شكل سوق. يعدّ الطفل الفواكه في السلة، ويتعرف على أول حرف من الكلمة، ويحل جمعاً بسيطاً ويرتب حروف الكلمات ليربح نجوماً ويزين السوق.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+/* دكان سوق: مظلة مخططة، رف خشبي، سلة */
+:root{color-scheme:light;--sky:#dff3f1;--ink:#173f46;--card:#fffdf7;--teal:#0f7c82;--red:#d9483b;--sun:#ffc43d;--wood:#b9793f;--ok:#2e8b57}
+body{background:var(--sky);color:var(--ink);font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:18px}
+main{max-width:460px;margin:auto;padding-block:12px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.awning{height:44px;background:repeating-linear-gradient(90deg,var(--red) 0 32px,var(--card) 32px 64px);border-radius:14px 14px 0 0;position:relative;margin-bottom:26px}
+.awning::after{content:"";position:absolute;inset:100% 0 auto;height:16px;background:radial-gradient(circle at 16px 0,var(--red) 16px,transparent 17px) 0 0/64px 16px,radial-gradient(circle at 16px 0,var(--card) 16px,transparent 17px) 32px 0/64px 16px}
+h1{font-size:1.9rem;font-weight:800;text-align:center;margin:0}
+p{margin:4px 0;text-align:center}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:18px;background:var(--card);box-shadow:0 4px 0 #0002;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}
+button:focus-visible{outline:4px solid var(--teal)}
+.stall{display:flex;align-items:center;gap:14px;width:100%;padding:14px;margin-top:14px;text-align:start}
+.stall i{font-style:normal;font-size:2.8rem}
+.stall b{display:block;font-size:1.3rem}
+.stall small{color:var(--teal)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.top button{padding:6px 16px;min-height:48px}
+.ask{background:var(--card);border-radius:20px;padding:14px;font-size:1.4rem;font-weight:700;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;padding-bottom:14px;border-bottom:10px solid var(--wood)}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.item{font-size:2.8rem;min-height:92px;line-height:1.3}
+.item small{display:block;font-size:1rem}
+.basket{min-height:110px;margin-top:16px;border:5px solid var(--wood);border-top-width:12px;border-radius:12px 12px 40px 40px;background:#f6dfb8;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;padding:6px;gap:2px}
+.basket button{font-size:2rem;background:none;box-shadow:none;min-width:48px}
+.go{display:block;width:100%;margin-top:14px;padding:12px;background:var(--teal);color:#fff;font-size:1.3rem;font-weight:700}
+.msg{min-height:2em;font-weight:700;font-size:1.25rem;margin-top:10px}
+.sum{font-size:2rem;text-align:center;margin-top:16px;line-height:1.6}
+.nums button{font-size:2.2rem;font-weight:800;min-height:80px}
+.stars{font-size:3.5rem;color:var(--sun);text-shadow:0 3px 0 #a8720f;text-align:center;margin:20px 0}
+.wrong{background:#ffd9d4;animation:shake .3s}
+.right{background:#cdeed9}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.seller{display:flex;align-items:center;gap:10px;margin:10px 0}
+.seller svg{width:72px;height:72px;flex:none}
+.bubble{flex:1;min-width:0;background:var(--card);border-radius:18px;padding:8px 12px;font-weight:700;text-align:center}
+.bar{display:flex;justify-content:center;gap:18px;font-weight:800}
+.decor{display:flex;justify-content:center;gap:10px;font-size:2rem;min-height:1.6em}
+.stall.locked{opacity:.6}
+.slots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.slots span{width:48px;height:56px;border-bottom:5px solid var(--wood);font-size:2rem;font-weight:800;text-align:center}
+.big{font-size:5rem;text-align:center;line-height:1.3;margin-top:10px}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.tiles button{width:64px;height:68px;font-size:2rem;font-weight:800}
+.tiles button:disabled{visibility:hidden}
+.fly{position:fixed;font-size:2.4rem;pointer-events:none;z-index:5}
+.card{font-size:2.6rem;min-width:0}.card.text{font-size:1.2rem;font-weight:800}
+.sold{opacity:.25;text-decoration:line-through}
+.coin{height:88px;border-radius:50%;background:#ffd873;border:5px double #a8720f;font-size:1.8rem;font-weight:800;line-height:1.1}
+.coin small{display:block;font-size:.8rem}
+.coin.small{width:54px;height:54px;min-width:54px;background:#ffd873;font-size:1.2rem}
+.hero{display:flex;justify-content:center}.hero svg{width:150px;height:150px}
+form{margin-top:22px;text-align:center}label{display:block;font-weight:700;margin-bottom:6px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:16px;border:3px solid var(--teal);background:var(--card);color:var(--ink);text-align:center}
+.market{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.shopfront{display:flex;flex-direction:column;align-items:center;padding:0 8px 10px;overflow:hidden}
+.shopfront::before{content:"";align-self:stretch;margin:0 -8px 6px;height:20px;background:repeating-linear-gradient(90deg,var(--c) 0 18px,#fff 18px 36px)}
+.shopfront i{font-style:normal;font-size:2.6rem;line-height:1.3}.shopfront b{font-size:1.05rem}.shopfront small{color:var(--c);font-weight:700}
+.shopfront.locked{opacity:.55}
+.prog{display:flex;gap:6px;margin-bottom:10px}.prog i{flex:1;height:10px;border-radius:9px;background:#fff}.prog i.done{background:var(--ok)}.prog i.now{background:var(--sun)}
+.report{background:var(--card);border-radius:16px;padding:10px 14px;margin-top:10px}.report span{display:block;font-size:.95rem}
+.cert{background:var(--card);border:8px double #c99700;border-radius:20px;padding:16px;text-align:center}
+.who{font-size:2rem;font-weight:800;color:var(--teal);overflow-wrap:anywhere}
+.medals{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:2rem;margin:10px 0}.medals .off{opacity:.2;filter:grayscale(1)}
+@media(prefers-reduced-motion:reduce){.wrong{animation:none}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<main dir="rtl" lang="ar"><div class="awning"></div><div id="app"></div></main>
+
+<script>
+const app=document.getElementById('app');
+const W=[['🍎','تفاح','ت'],['🍌','موز','م'],['🍊','برتقال','ب'],['🍇','عنب','ع'],['🥕','جزر','ج'],['🍞','خبز','خ'],['🐟','سمكة','س'],['🍓','فراولة','ف'],['🍋','ليمون','ل'],['🥛','حليب','ح'],['🍅','طماطم','ط'],['🌽','ذرة','ذ'],['🍰','كعكة','ك'],['🫒','زيتون','ز']];
+const FRUIT=[['🍎','تفاحات'],['🍌','موزات'],['🍊','برتقالات'],['🍓','حبات فراولة'],['🥕','جزرات'],['🍋','ليمونات']];
+const M={count:['🧺','دكان العدّ','املأ السلة بالعدد المطلوب'],letter:['🔤','دكان الحروف','ابحث عن أول حرف'],sum:['➕','دكان الجمع','اجمع واختر الجواب'],word:['📝','دكان الكلمات','رتّب الحروف وكوّن الكلمة'],memory:['🃏','دكان الذاكرة','طابق الصورة مع اسمها'],sub:['➖','دكان الطرح','كم بقي في الدكان؟'],money:['🪙','دكان الدنانير','ادفع الثمن بالضبط']};
+let st={count:0,letter:0,sum:0,word:0,memory:0,sub:0,money:0,earned:null,coins:0,owned:[],name:'',mute:false,log:{}},mode,step,errors,level,locked,said='',bag=[];
+try{Object.assign(st,JSON.parse(localStorage.getItem('souk')||'{}'))}catch(e){}
+if(st.earned===null)st.earned=st.count+st.letter+st.sum;
+const save=()=>{try{localStorage.setItem('souk',JSON.stringify(st))}catch(e){}};
+const NEED={count:0,letter:1,sum:4,word:7,memory:10,sub:14,money:18};
+const open=k=>st[k]>0||st.earned>=NEED[k];
+const DECOR=[['🎈','بالون',5],['🌻','زهرة',10],['🐱','قطة',20],['🏮','فانوس',30],['🌈','قوس قزح',45]];
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const face='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="45" r="30" fill="#e8b187"/><path d="M12 34Q14 6 40 6T68 34Z" fill="#0f7c82"/><rect x="10" y="30" width="60" height="7" rx="3" fill="#ffc43d"/><circle cx="30" cy="46" r="4" fill="#173f46"/><circle cx="50" cy="46" r="4" fill="#173f46"/><path d="M40 56q-10-6-18 3 10 5 18-1 8 6 18 1-8-9-18-3Z" fill="#5a3620"/><path d="M32 65q8 7 16 0" fill="none" stroke="#173f46" stroke-width="3" stroke-linecap="round"/></svg>';
+const seller=t=>`<div class="seller">${face}<div class="bubble" id="msg" aria-live="polite">${t}</div></div>`;
+function fly(e,from,to){
+  if(calm()||!from.animate)return;
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),x=document.createElement('span');
+  x.className='fly';x.textContent=e;x.style.left=a.left+a.width/3+'px';x.style.top=a.top+'px';document.body.append(x);
+  x.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top-a.top}px) scale(.8)`}],{duration:400,easing:'ease-in'}).onfinish=()=>x.remove();
+}
+function party(){
+  if(calm()||!document.body.animate)return;
+  for(let i=0;i<30;i++){const x=document.createElement('span');x.className='fly confetti';x.textContent=['🎉','⭐','🍓','🍊'][i%4];x.style.left=Math.random()*90+'%';x.style.top='-50px';document.body.append(x);
+  x.animate([{transform:'none'},{transform:`translateY(${innerHeight+80}px) rotate(360deg)`}],{duration:1500+Math.random()*1200}).onfinish=()=>x.remove()}
+}
+const rnd=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let ac;
+function beep(ok){if(st.mute)return;try{ac=ac||new AudioContext();ac.resume();(ok?[523,784]:[220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
+const player=new Audio();let queue=[];
+function play(keys){if(st.mute){player.pause();queue=[];return}queue=keys.filter(k=>typeof SND!=='undefined'&&SND[k]);next()}
+function next(){const k=queue.shift();if(!k)return;player.src=SND[k];player.play().catch(()=>{})}
+player.onended=next;
+const say=()=>play(said);
+const COLORS={count:'#d9483b',letter:'#0f7c82',sum:'#d98a00',word:'#7a4fb0',memory:'#2e8b57',sub:'#c2457a',money:'#2f6fc0'};
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function welcome(){
+  app.innerHTML=`<div class="hero">${face}</div><h1>سوق الحروف والأرقام</h1><p>تعلّم، تسوّق، واجمع النجوم</p><form id="f"><label for="nm">ما اسمك يا بطل؟</label><input id="nm" maxlength="14" autocomplete="off" value="${esc(st.name)}" placeholder="اكتب اسمك"><button class="go">ادخل السوق ◀</button></form>`;
+  f.onsubmit=e=>{e.preventDefault();st.name=nm.value.trim();save();home();play(['hi'])};
+}
+function home(){
+  clean();
+  const done=Object.keys(M).filter(open).length;
+  app.innerHTML=`<div class="top"><button id="snd" aria-pressed="${!st.mute}">${st.mute?'🔇 المؤثرات':'🔊 المؤثرات'}</button><button id="par">👨‍👩‍👧 للأهل</button></div><h1>سوق الحروف والأرقام</h1>${seller(`أهلاً ${st.name?esc(st.name):'بك'}! أي دكان تزور؟`)}<div class="decor">${DECOR.filter(d=>st.owned.includes(d[0])).map(d=>d[0]).join('')}</div><div class="bar"><span>⭐ ${st.earned}</span><span>💰 ${st.coins}</span><span>🏪 ${done} من 7</span></div><div class="market">`+
+  Object.entries(M).map(([k,m])=>`<button class="shopfront${open(k)?'':' locked'}" data-k="${k}" style="--c:${COLORS[k]}"><i>${open(k)?m[0]:'🔒'}</i><b>${m[1]}</b><small>${open(k)?(st[k]?'⭐'.repeat(st[k])+'☆'.repeat(3-st[k]):'جديد!'):'يفتح عند ⭐ '+NEED[k]}</small></button>`).join('')+'<button class="shopfront" id="cert" style="--c:#c99700"><i>🏆</i><b>شهادة البطل</b><small>أتقنت '+Object.keys(M).filter(k=>st[k]===3).length+' من 7</small></button><button class="shopfront" id="shop" style="--c:#8a5a2b"><i>🎁</i><b>متجر الزينة</b><small>اشترِ بعملاتك</small></button></div>';
+  app.querySelectorAll('.shopfront[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(!open(k)){msg.textContent=`اجمع ${NEED[k]-st.earned} ⭐ أخرى ليفتح`;scrollTo(0,0);return}mode=k;start()});
+  document.getElementById('shop').onclick=()=>shop();
+  snd.onclick=()=>{st.mute=!st.mute;save();if(st.mute)play([]);home()};
+  par.onclick=parents;cert.onclick=certificate;
+  scrollTo(0,0);
+}
+function certificate(){
+  const got=Object.keys(M).filter(k=>st[k]===3),all=got.length===7;
+  app.innerHTML=`<div class="top"><button id="back">→ السوق</button></div><div class="cert"><div class="big">${all?'🏆':'🎯'}</div><h1>${all?'شهادة بطل السوق':'في الطريق إلى الشهادة'}</h1><p>${all?'تُمنح إلى':'واصل يا'}</p><p class="who">${esc(st.name||'البطل الصغير')}</p><p>${all?'لأنه أتقن كل دكاكين السوق':'اربح 3 نجوم في كل دكان'}</p><div class="medals">${Object.entries(M).map(([k,m])=>`<span class="${st[k]===3?'':'off'}" role="img" aria-label="${m[1]}${st[k]===3?' متقن':' لم يتقن بعد'}">${m[0]}</span>`).join('')}</div><p>⭐ ${st.earned}</p></div>`;
+  back.onclick=home;if(all){party();beep(true)}scrollTo(0,0);
+}
+function parents(){
+  app.innerHTML=`<div class="top"><button id="back">→ السوق</button></div><h1>ركن الأهل</h1><p>تقدّم ${st.name?esc(st.name):'الطفل'} على هذا الهاتف</p>`+
+  Object.entries(M).map(([k,m])=>{const l=st.log[k];return `<div class="report"><b>${m[0]} ${m[1]}</b><span>${l?`الجولات: ${l.n} · متوسط الأخطاء: ${(l.e/l.n).toFixed(1)}`:'لم يلعب بعد'}</span></div>`}).join('')+
+  '<p>لا تجمع اللعبة أي بيانات. كل شيء يُحفظ في هاتفك فقط.</p><button class="go" id="name">تغيير اسم الطفل</button>';
+  back.onclick=home;document.getElementById('name').onclick=welcome;scrollTo(0,0);
+}
+function shop(note){
+  app.innerHTML=`<div class="top"><button id="back">→ السوق</button><span>💰 ${st.coins}</span></div>${seller(note||'زيّن السوق بما تحب!')}`+
+  DECOR.map(d=>`<button class="stall" data-e="${d[0]}"><i>${d[0]}</i><span><b>${d[1]}</b><small>${st.owned.includes(d[0])?'عندك ✓':'السعر: 💰 '+d[2]}</small></span></button>`).join('');
+  back.onclick=home;
+  app.querySelectorAll('.stall').forEach(b=>b.onclick=()=>{const d=DECOR.find(x=>x[0]===b.dataset.e);
+    if(st.owned.includes(d[0]))shop('هذه عندك من قبل!');
+    else if(st.coins<d[2])shop(`تحتاج 💰 ${d[2]-st.coins} أخرى`);
+    else{st.coins-=d[2];st.owned.push(d[0]);save();beep(true);shop('مبروك! ستراها في السوق')}});
+}
+const clean=()=>document.querySelectorAll('.confetti').forEach(x=>x.remove());
+function start(){clean();step=0;errors=0;level=st[mode];bag=[];round()}
+function frame(ask,speech,body){
+  said=speech;locked=false;
+  app.innerHTML=`<div class="top"><button id="back">→ السوق</button><span>${step+1} من 5</span><span></span></div><div class="prog" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<step?'done':i===step?'now':''}"></i>`).join('')}</div><div class="ask">${ask}</div>${seller('هيا، أنت تستطيع!')}${body}`;
+  back.onclick=()=>{play([]);home()};say();
+}
+function win(){
+  if(locked)return;locked=true;beep(true);st.coins++;save();
+  const g=rnd(3);msg.textContent=['أحسنت يا بطل! 🎉','رائع جداً! 👏','عمل ممتاز! 🌟'][g];play(['g'+(g+1)]);
+  const here=msg;
+  setTimeout(()=>{if(!here.isConnected)return;step++;step<5?round():end()},1500);
+}
+function lose(text){errors++;play(['no']);msg.textContent=text}
+function mark(b,ok){b.classList.remove('wrong','right');void b.offsetWidth;b.classList.add(ok?'right':'wrong')}
+function round(){({count,letter,sum,word,memory,sub,money})[mode]();scrollTo(0,0)}
+function count(){
+  const t=FRUIT[rnd(FRUIT.length)],max=[5,7,9,10][level],n=3+rnd(max-2);
+  const others=mix(FRUIT.filter(f=>f!==t)).slice(0,2);let basket=[];
+  frame(`ضع في السلة <bdi>${n}</bdi> ${t[1]} ${t[0]}`,['c:'+n+t[0]],
+   `<div class="grid">${mix([t,...others]).map(f=>`<button class="item" data-e="${f[0]}">${f[0]}</button>`).join('')}</div><div class="basket" id="bk" aria-label="السلة"></div><button class="go" id="ok">جاهزة ✓</button>`);
+  const draw=()=>{bk.innerHTML=basket.map((e,i)=>`<button data-i="${i}">${e}</button>`).join('');bk.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(locked)return;basket.splice(b.dataset.i,1);draw()})};
+  app.querySelectorAll('.item').forEach(b=>b.onclick=()=>{if(locked||basket.length>=15)return;basket.push(b.dataset.e);fly(b.dataset.e,b,bk);draw()});
+  ok.onclick=()=>{
+    if(locked)return;
+    if(basket.some(e=>e!==t[0]))lose('المس الشيء الخطأ في السلة لتُرجعه');
+    else if(basket.length<n)lose('تحتاج أكثر، عُدّ مرة أخرى');
+    else if(basket.length>n)lose('هذا كثير، أرجع بعضها');
+    else win();
+  };
+}
+let lastLetter='';
+function letter(){
+  let t;do t=W[rnd(W.length)];while(t[2]===lastLetter);lastLetter=t[2];
+  const opts=mix([t,...mix(W.filter(w=>w[2]!==t[2])).slice(0,3)]);
+  frame(`اشترِ ما يبدأ بحرف «${t[2]}»`,['l:'+t[2]],
+   `<div class="grid two">${opts.map(w=>`<button class="item" data-w="${w[1]}">${w[0]}<small>${w[1]}</small></button>`).join('')}</div>`);
+  app.querySelectorAll('.item').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.w===t[1];mark(b,ok);ok?win():lose(`${b.dataset.w} لا يبدأ بحرف «${t[2]}»`)});
+}
+function sum(){
+  const max=[8,10,15,20][level],a=1+rnd(max-1),b=1+rnd(max-a),r=a+b,f=FRUIT[rnd(FRUIT.length)][0];
+  const c=new Set([r]);while(c.size<3){const x=r+rnd(7)-3;if(x>0)c.add(x)}
+  frame('كم حبة اشترينا؟',['sum'],
+   `<div class="sum">${f.repeat(a)}<br>➕<br>${f.repeat(b)}<br><bdi dir="ltr">${a} + ${b} = ?</bdi></div><div class="grid nums">${mix([...c]).map(x=>`<button>${x}</button>`).join('')}</div>`);
+  app.querySelectorAll('.nums button').forEach(x=>x.onclick=()=>{if(locked)return;const ok=+x.textContent===r;mark(x,ok);ok?win():lose('حاول مرة أخرى، عُدّ الحبات')});
+}
+function word(){
+  if(!bag.length){const max=[3,4,5,6][level];bag=mix(W.filter(w=>w[1].length<=max&&(level<2||w[1].length>3)))}
+  const w=bag.pop(),ls=[...w[1]];let at=0,order=mix(ls);
+  while(order.join('')===w[1])order=mix(ls);
+  frame('رتّب الحروف لتكتب الاسم',['write','w:'+w[1]],`<div class="big">${w[0]}</div><div class="slots">${ls.map(()=>'<span></span>').join('')}</div><div class="tiles">${order.map(c=>`<button>${c}</button>`).join('')}</div>`);
+  const slots=app.querySelectorAll('.slots span');
+  app.querySelectorAll('.tiles button').forEach(t=>t.onclick=()=>{
+    if(locked)return;
+    if(t.textContent!==ls[at]){mark(t,false);lose(at?'ليس هذا، فكّر في الحرف التالي':'ليس هذا أول حرف');return}
+    slots[at++].textContent=t.textContent;t.disabled=true;play([]);beep(true);
+    if(at===ls.length){win();msg.textContent=`أحسنت! ${w[1]} 🎉`}
+  });
+}
+function memory(){
+  step=4;const pairs=[3,4,5,6][level],items=mix(W).slice(0,pairs);
+  const cards=mix(items.flatMap(w=>[[w[1],w[0]],[w[1],w[1]]]));let first=null,found=0,wait=false;
+  frame('اقلب بطاقتين: الصورة واسمها',['memory'],`<div class="grid">${cards.map((c,i)=>`<button class="item card" data-i="${i}" data-w="${c[0]}" aria-label="بطاقة مخفية">❓</button>`).join('')}</div>`);
+  app.querySelector('.top span').textContent='طابق الكل';app.querySelector('.prog').hidden=true;
+  app.querySelectorAll('.card').forEach(b=>b.onclick=()=>{
+    if(locked||wait||b===first||b.classList.contains('right'))return;
+    const c=cards[b.dataset.i];b.textContent=c[1];b.classList.toggle('text',c[1]===c[0]);b.removeAttribute('aria-label');play(['w:'+c[0]]);
+    if(!first){first=b;return}
+    if(first.dataset.w===b.dataset.w){mark(first,true);mark(b,true);first=null;if(++found===pairs)setTimeout(()=>{if(b.isConnected)win()},900)}
+    else{errors++;wait=true;const x=first;first=null;setTimeout(()=>{[x,b].forEach(y=>{y.textContent='❓';y.classList.remove('text');y.setAttribute('aria-label','بطاقة مخفية')});wait=false},1400)}
+  });
+}
+function sub(){
+  const max=[6,10,15,19][level],a=3+rnd(max-2),b=1+rnd(a-1),r=a-b,f=FRUIT[rnd(FRUIT.length)][0];
+  const c=new Set([r]);while(c.size<3){const x=r+rnd(7)-3;if(x>0)c.add(x)}
+  frame('بعنا المشطوب، كم بقي؟',['sub'],
+   `<div class="sum">${Array.from({length:a},(_,i)=>`<span${i>=r?' class="sold"':''}>${f}</span>`).join('')}<br><bdi dir="ltr">${a} − ${b} = ?</bdi></div><div class="grid nums">${mix([...c]).map(x=>`<button>${x}</button>`).join('')}</div>`);
+  app.querySelectorAll('.nums button').forEach(x=>x.onclick=()=>{if(locked)return;const ok=+x.textContent===r;mark(x,ok);ok?win():lose('عُدّ الحبات غير المشطوبة')});
+}
+function money(){
+  const price=5*(2+rnd([5,9,13,19][level])),w=W[rnd(W.length)];let paid=[];
+  frame(`ثمن ${w[1]} ${w[0]} هو <bdi>${price}</bdi> ديناراً`,['money'],
+   `<div class="grid">${[5,10,20].map(v=>`<button class="coin" data-v="${v}">${v}<small>دينار</small></button>`).join('')}</div><div class="basket" id="bk" aria-label="الدفع"></div><p id="total"></p><button class="go" id="ok">ادفع ✓</button>`);
+  const sumP=()=>paid.reduce((x,y)=>x+y,0);
+  const draw=()=>{bk.innerHTML=paid.map((v,i)=>`<button class="coin small" data-i="${i}">${v}</button>`).join('');total.textContent='دفعت: '+sumP();bk.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(locked)return;paid.splice(b.dataset.i,1);draw()})};
+  app.querySelectorAll('.grid .coin').forEach(b=>b.onclick=()=>{if(locked||paid.length>=20)return;paid.push(+b.dataset.v);beep(true);draw()});
+  ok.onclick=()=>{if(locked)return;const t=sumP();t===price?win():lose(t<price?'المبلغ ناقص، أضف نقوداً':'المبلغ زائد، المس قطعة لترجعها')};
+  draw();
+}
+function end(){
+  const s=mode==='memory'?(errors<=4?3:errors<=8?2:1):errors===0?3:errors<=2?2:1,before=Object.keys(M).filter(open);
+  const l=st.log[mode]||(st.log[mode]={n:0,e:0});l.n++;l.e+=errors;
+  st[mode]=Math.max(st[mode],s);st.earned+=s;st.coins+=s;save();beep(true);
+  const fresh=Object.keys(M).filter(k=>open(k)&&!before.includes(k));
+  app.innerHTML=`<h1>${s===3?'ممتاز':'أحسنت'}${st.name?' يا '+esc(st.name):''}!</h1><div class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div>${seller(fresh.length?'🔓 فُتح '+M[fresh[0]][1]+'!':'أنت بائع ماهر!')}<p>ربحت ${['نجمة واحدة','نجمتين','3 نجوم'][s-1]} · رصيدك 💰 ${st.coins}</p><button class="go" id="again">العب مرة أخرى</button><button class="go" id="back">العودة إلى السوق</button>`;
+  again.onclick=start;back.onclick=home;party();scrollTo(0,0);
+}
+welcome();
+</script>
+
+</body>
+</html>
